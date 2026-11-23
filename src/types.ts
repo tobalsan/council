@@ -61,7 +61,7 @@ export interface MemberAnswer {
 export interface RunCouncilOptions {
   question: string;
   noRevise: boolean;
-  noStance: boolean;
+  stance: boolean;
 }
 
 export interface RunCouncilResult {

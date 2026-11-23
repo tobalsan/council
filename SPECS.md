@@ -233,6 +233,7 @@ Arguments:
 
 Options:
   --no-revise       Skip the revision round (round 2); go directly from initial answers to head synthesis
+  --stance          Enable configured per-member stances for this run (off by default)
   --verbose         Show each member's final response before the head's synthesis
   --help            Show help
 ```

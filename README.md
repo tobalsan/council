@@ -31,7 +31,7 @@ council test <id> <prompt> [options]
 Options:
 
 - `--no-revise`: skip round 2 revision
-- `--no-stance`: disable per-member stance mandates for this run
+- `--stance`: enable configured per-member stances for this run (off by default)
 - `--verbose`: print each member final answer before head synthesis
 - `--skip <ids>`: skip one or more members for this run (comma-separated, repeatable)
 - `-f, --file`: attach file context via files/directories/globs (supports exclusions with `!pattern`)
@@ -81,7 +81,7 @@ council --skip grok,gemini "original question"
 
 `api_key` can be a literal key or `$ENV_VAR`. `reasoning_effort` is optional per member/head (default `xhigh`), passed through verbatim to the provider (`low|medium|high|xhigh|max` for Anthropic/OpenAI; xAI grok supports only up to `high`, so set `reasoning_effort: "high"` for xAI members). `system_prompt` is an optional per-member/head string that replaces the default system prompt.
 
-`stance` is an optional per-member string — a hard behavioral mandate (e.g. a Devil's Advocate or Red Team role) injected as the first, highest-priority instruction in the member's user message and reinforced at the end. Applies to members only (the head uses `system_prompt`). It takes effect in round 1, the revision round, and the `test <member>` command.
+`stance` is an optional per-member string — a hard behavioral mandate (e.g. a Devil's Advocate or Red Team role) injected as the first, highest-priority instruction in the member's user message and reinforced at the end. Applies to members only (the head uses `system_prompt`). It is inactive by default. Pass `--stance` to apply it in round 1, the revision round, or the `test <member>` command.
 
 ```json
 {

@@ -73,6 +73,7 @@ council test <id> <prompt>
 Flags:
 
 - `--no-revise`: skip round 2.
+- `--stance`: enable configured member stances in both rounds and `test <id>` (off by default).
 - `--verbose`: print final member answers before head answer.
 - `--help`: print usage and exit `0`.
 

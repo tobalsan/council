@@ -122,9 +122,15 @@ function normalizeCliNode(
   prefix: string,
   globalTimeoutSec: number,
 ): NormalizedCliNode {
-  if (cliValue !== "codex" && cliValue !== "pi" && cliValue !== "claude" && cliValue !== "grok") {
+  if (
+    cliValue !== "codex" &&
+    cliValue !== "pi" &&
+    cliValue !== "claude" &&
+    cliValue !== "grok" &&
+    cliValue !== "agy"
+  ) {
     throw new ConfigError(
-      `${prefix}.cli must be "codex", "pi", "claude", or "grok", got "${cliValue}"`,
+      `${prefix}.cli must be "codex", "pi", "claude", "grok", or "agy", got "${cliValue}"`,
     );
   }
 
@@ -141,6 +147,10 @@ function normalizeCliNode(
 
   if (cliValue === "grok") {
     return { transport: "cli", cli: "grok", ...base };
+  }
+
+  if (cliValue === "agy") {
+    return { transport: "cli", cli: "agy", ...base };
   }
 
   return { transport: "cli", cli: "codex", ...base };

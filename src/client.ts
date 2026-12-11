@@ -216,6 +216,9 @@ async function callCli(
   if (node.cli === "grok") {
     return await callGrok(node, systemPrompt, userMessage);
   }
+  if (node.cli === "agy") {
+    return await callAgy(node, systemPrompt, userMessage);
+  }
   return await callPi(node, systemPrompt, userMessage);
 }
 
@@ -346,6 +349,42 @@ async function callGrok(
   const answer = stdout.trim();
   if (answer.length === 0) {
     throw new Error("grok produced no output");
+  }
+
+  return answer;
+}
+
+// agy model ids from `agy models` can carry their effort tier as a suffix
+// (e.g. "gemini-4-neon-low"). agy rejects --effort alongside such an id.
+const AGY_EFFORT_SUFFIX = /-(none|low|medium|high|xhigh|max)$/;
+
+async function callAgy(
+  node: NormalizedCliNode,
+  systemPrompt: string,
+  userMessage: string,
+): Promise<string> {
+  const { model, reasoningEffort: effort, timeoutSec } = node;
+  // agy has no system prompt flag and does not read the prompt from stdin.
+  const promptText = `${systemPrompt}\n\n${userMessage}`;
+
+  const args = ["--model", model];
+  if (!AGY_EFFORT_SUFFIX.test(model)) {
+    args.push("--effort", effort);
+  }
+  // `--print=` keeps a prompt that starts with "-" from being read as a flag.
+  args.push(`--print=${promptText}`);
+
+  const { code, stdout, stderr } = await runProcess("agy", args, undefined, timeoutSec);
+
+  if (code !== 0) {
+    throw new Error(`agy exited ${code}: ${stderr.trim() || stdout.trim()}`);
+  }
+
+  const answer = stdout.trim();
+  if (answer.length === 0) {
+    // Headless agy auto-denies tool permissions and then prints nothing; stderr says why.
+    const reason = stderr.trim();
+    throw new Error(reason ? `agy produced no output: ${reason}` : "agy produced no output");
   }
 
   return answer;

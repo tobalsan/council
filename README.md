@@ -122,12 +122,13 @@ API selection by endpoint:
 
 ### CLI transport
 
-Members and the head can run a local CLI instead of an HTTP API by setting `cli`. Supported values: `"codex"`, `"pi"`, `"claude"`, and `"grok"`. `base_url` and `api_key` are not required for CLI nodes.
+Members and the head can run a local CLI instead of an HTTP API by setting `cli`. Supported values: `"codex"`, `"pi"`, `"claude"`, `"grok"`, and `"agy"`. `base_url` and `api_key` are not required for CLI nodes.
 
 - **codex** — must be authenticated before use (`codex` must be on `PATH`).
 - **pi** — requires `provider` (non-empty string passed to `--provider`). `pi` must be configured separately.
 - **claude** — runs the local Claude Code CLI (`claude -p`); must be authenticated (`claude` must be on `PATH`). No `provider` needed. `reasoning_effort` maps directly to Claude Code's `--effort` (`low|medium|high|xhigh|max`).
 - **grok** — runs the local Grok CLI (`grok -p`); must be authenticated (`grok` must be on `PATH`). No `provider` needed. `reasoning_effort` is passed to `--reasoning-effort`.
+- **agy** — runs the local Antigravity CLI (`agy --print`); must be signed in (`agy` must be on `PATH`). No `provider` needed. Use a model id from `agy models`. With a base id (for example `gemini-4-neon` or `claude-opus-5-5`), `reasoning_effort` is passed to `--effort`, and agy rejects efforts the model does not offer (Claude models stop at `high`, so set `reasoning_effort` for them). With an id that already ends in an effort tier (for example `gemini-4-neon-low`), `reasoning_effort` is ignored. agy has no system prompt flag, so the system prompt is sent at the top of the prompt, as with codex. Headless agy denies tool permissions it would have to ask for; if a model tries to use one, the call fails with agy's reason.
 
 `reasoning_effort`, `timeout`, and `system_prompt` work identically for CLI and API nodes. Mixed CLI/API councils are supported.
 

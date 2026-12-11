@@ -38,7 +38,7 @@ export interface NormalizedApiNode extends NormalizedNodeBase {
 
 export interface NormalizedCliNode extends NormalizedNodeBase {
   transport: "cli";
-  cli: "codex" | "pi" | "claude" | "grok";
+  cli: "codex" | "pi" | "claude" | "grok" | "agy";
   provider?: string;
 }
 
